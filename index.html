@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile‑Friendly Starter • CSS Media Queries</title>
+  <style>
+    /*
+      ✅ Mobile‑first CSS: start with small screens, progressively enhance upward.
+      This file demonstrates:
+        - Fluid type & spacing
+        - Responsive container & grid
+        - Flexible navigation (hamburger on mobile)
+        - Images that scale
+        - Common breakpoints + feature queries
+        - Motion/Dark‑mode considerate defaults
+    */
+
+    :root {
+      --brand: #4f46e5;
+      --text: #111827;
+      --muted: #6b7280;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --radius: 16px;
+
+      /* Fluid typography using clamp(min, vw-based, max) */
+      --fs-300: clamp(0.9rem, 0.82rem + 0.3vw, 1rem);
+      --fs-400: clamp(1rem, 0.9rem + 0.6vw, 1.25rem);
+      --fs-500: clamp(1.1rem, 0.9rem + 1.3vw, 1.5rem);
+      --fs-700: clamp(1.5rem, 1.1rem + 3.2vw, 2.5rem);
+      --container: min(100% - 2rem, 1100px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root { --text:#e5e7eb; --muted:#94a3b8; --bg:#0b1220; --surface:#0f172a; }
+      img, picture, video, canvas, svg { filter: brightness(0.95) contrast(1.05); }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(79,70,229,.08), transparent 50%), var(--bg);
+      line-height: 1.6;
+      font-size: var(--fs-400);
+    }
+
+    .container { width: var(--container); margin-inline: auto; }
+
+    /* === Header / Nav === */
+    header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid #e5e7eb1a; backdrop-filter: saturate(140%) blur(6px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+    .brand { display:flex; align-items:center; gap:.6rem; font-weight: 700; font-size: 1.1rem; letter-spacing: .2px; }
+    .brand-badge { width:32px; height:32px; border-radius: 9px; background: var(--brand); display:grid; place-items:center; color:#fff; font-weight:800; }
+
+    /* Mobile menu */
+    .menu-toggle { all: unset; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; }
+    .menu-toggle:hover { background: #0000000a; }
+    .hamburger { width: 22px; height: 2px; background: currentColor; position: relative; }
+    .hamburger::before, .hamburger::after { content:""; position:absolute; inset:0; height:2px; background: currentColor; transform-origin: left center; }
+    .hamburger::before { transform: translateY(-6px); }
+    .hamburger::after  { transform: translateY( 6px); }
+
+    nav ul { list-style: none; padding: 0; margin: 0; display: none; flex-direction: column; gap: .5rem; }
+    nav a { text-decoration: none; color: var(--text); font-size: var(--fs-300); padding: .6rem .8rem; border-radius: 10px; display:block; }
+    nav a:hover, nav a:focus-visible { background: #0000000a; }
+
+    /* Show menu on mobile when [data-open] is set by JS */
+    nav[data-open="true"] ul { display: flex; }
+
+    /* === Hero === */
+    .hero { padding: 2.2rem 0 1.2rem; display: grid; gap: 1.2rem; }
+    .eyebrow { color: var(--brand); font-weight: 700; font-size: var(--fs-300); letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: var(--fs-700); line-height: 1.1; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); max-width: 55ch; }
+    .cta-row { display: flex; gap:.8rem; flex-wrap: wrap; }
+    .btn { appearance: none; border: 0; border-radius: 999px; padding: .8rem 1.1rem; font-weight: 600; cursor: pointer; transition: transform .08s ease; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-outline { background: transparent; color: var(--text); outline: 1px solid #00000022; }
+
+    /* === Feature grid === */
+    .grid { display: grid; gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid #00000014; border-radius: var(--radius); padding: 1rem; }
+    .card h3 { margin: 0 0 .25rem; font-size: var(--fs-500); }
+    .card p { margin: 0; color: var(--muted); font-size: var(--fs-300); }
+
+    /* === Responsive media === */
+    .media { border-radius: var(--radius); overflow: hidden; }
+    .media img { max-width: 100%; height: auto; display: block; }
+
+    /* === Footer === */
+    footer { margin-top: 2rem; padding: 2rem 0; color: var(--muted); font-size: var(--fs-300); }
+
+    /* =========================
+       BREAKPOINTS (mobile-first)
+       ========================= */
+
+    /* ≥480px: compact phones → larger phones */
+    @media (min-width: 480px) {
+      .hero { padding-top: 2.8rem; }
+      .cta-row { gap: 1rem; }
+    }
+
+    /* ≥768px: tablets */
+    @media (min-width: 768px) {
+      nav ul { display: flex !important; flex-direction: row; gap: .25rem; }
+      .menu-toggle { display: none; }
+
+      .hero { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 3.2rem 0; }
+      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+
+    /* ≥1024px: laptops/desktops */
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .hero { grid-template-columns: 1.3fr 1fr; }
+    }
+
+    /* Optional: reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* Example: narrow landscape helper (e.g., small phones rotated) */
+    @media (max-height: 420px) and (orientation: landscape) {
+      .hero { padding: 1rem 0; }
+      header { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">MQ</div>
+        <span>Media Queries</span>
+      </div>
+
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" id="menuBtn">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Responsive by default</div>
+        <h1>Make your site mobile‑friendly with CSS media queries</h1>
+        <p class="lead">Start mobile‑first, then enhance layouts, type, and navigation at wider breakpoints. This starter demonstrates practical patterns you can copy into your project.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">See features</a>
+          <a class="btn btn-outline" href="#examples">View examples</a>
+        </div>
+      </div>
+
+      <figure class="media" aria-labelledby="cap1">
+        <picture>
+          <!-- Serve smaller image on small screens -->
+          <source srcset="https://images.unsplash.com/photo-1529336953121-a0f91a6a5f1e?auto=format&fit=crop&w=900&q=60" media="(min-width:768px)">
+          <img src="https://images.unsplash.com/photo-1550239528-cacc03f90f05?auto=format&fit=crop&w=800&q=60" alt="Phone and laptop showing a responsive site" loading="lazy">
+        </picture>
+        <figcaption id="cap1" class="sr-only">Responsive media scales with the container.</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="grid">
+      <article class="card">
+        <h3>Mobile‑first CSS</h3>
+        <p>Write defaults for small screens, then layer <code>@media (min-width:…)</code> rules for tablets and desktops.</p>
+      </article>
+      <article class="card">
+        <h3>Fluid type</h3>
+        <p><code>clamp()</code> keeps text readable across devices without hard jumps between sizes.</p>
+      </article>
+      <article class="card">
+        <h3>Accessible nav</h3>
+        <p>Hamburger converts to inline links ≥768px. Toggle is labelled and keyboard‑friendly.</p>
+      </article>
+      <article class="card">
+        <h3>Responsive grid</h3>
+        <p>One column on phones, two on tablets, three on laptops—all with a single class.</p>
+      </article>
+      <article class="card">
+        <h3>Dark‑mode aware</h3>
+        <p>Uses <code>prefers-color-scheme</code> to adapt colors and media contrast.</p>
+      </article>
+      <article class="card">
+        <h3>Motion‑safe</h3>
+        <p><code>prefers-reduced-motion</code> reduces transitions for sensitive users.</p>
+      </article>
+    </section>
+
+    <section id="examples" style="margin-top:2rem">
+      <div class="card">
+        <h3 style="margin-top:0">Common Breakpoints</h3>
+        <pre style="overflow:auto; padding: .75rem; background:#00000008; border-radius:12px"><code>/* Mobile‑first */
+/* Base styles: 0‑479px */
+
+@media (min-width: 480px) { /* Large phones */ }
+@media (min-width: 768px) { /* Tablets */ }
+@media (min-width: 1024px) { /* Laptops */ }
+@media (min-width: 1280px) { /* Large desktops (optional) */ }</code></pre>
+        <p style="margin:.5rem 0 0">Tip: Use your own analytics to choose breakpoints—design for content, not devices.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:2rem">
+      <form class="card" onsubmit="event.preventDefault(); alert('Submitted!')">
+        <h3 style="margin-top:0">Quick contact</h3>
+        <div style="display:grid; gap:.8rem">
+          <label>
+            <span>Name</span>
+            <input required style="width:100%; padding:.7rem .9rem; border-radius:12px; border:1px solid #00000022; background:transparent" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" required style="width:100%; padding:.7rem .9rem; border-radius:12px; border:1px solid #00000022; background:transparent" />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea rows="4" style="width:100%; padding:.7rem .9rem; border-radius:12px; border:1px solid #00000022; background:transparent"></textarea>
+          </label>
+          <button class="btn btn-primary" style="justify-self:start">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="y"></span> Responsive Demo. Built with pure CSS.</div>
+  </footer>
+
+  <script>
+    // Simple mobile nav toggle (no external libs)
+    const btn = document.getElementById('menuBtn');
+    const nav = document.getElementById('primaryNav');
+    btn.addEventListener('click', () => {
+      const open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
